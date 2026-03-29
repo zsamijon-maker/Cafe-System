@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Staff Dashboard — Staff | BrewHaven</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body data-page="staff-dashboard">
+  <div class="layout-admin">
+    
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo">☕</div>
+      <div>
+        <div class="sidebar-name">BrewHaven</div>
+        <div class="sidebar-role">Staff Panel</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">Navigation</div>
+      <a href="dashboard.html" class="sidebar-link active">
+        <span class="icon">📊</span> Dashboard
+      </a>
+      <a href="orders.html" class="sidebar-link ">
+        <span class="icon">📋</span> Orders
+      </a>
+      <div class="sidebar-section">Account</div>
+      <a href="../index.html" class="sidebar-link">
+        <span class="icon">🏠</span> View Menu
+      </a>
+      <a href="login.html" class="sidebar-link" onclick="logout()">
+        <span class="icon">🚪</span> Logout
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar">S</div>
+        <div class="sidebar-user-info">
+          <div class="name">Staff User</div>
+          <div class="email">barista@brewhaven.com</div>
+        </div>
+        <button class="sidebar-logout" onclick="logout()">🚪</button>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <div class="main-content">
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+          <span class="topbar-title">📊 Staff Dashboard</span>
+        </div>
+        <div class="topbar-right">
+          <form action="../api/export_orders.php" method="GET" style="display: flex; gap: 8px; align-items: center; margin-right: 10px;">
+            <select name="status" class="status-select" style="padding: 0 8px; border-radius: 4px; border: 1px solid #ddd; font-size: 0.75rem; height: 31px;">
+              <option value="completed">Completed</option>
+              <option value="all">All Orders</option>
+            </select>
+            <button type="submit" class="btn btn-sm" style="background-color: #28a745; color: white; border: none; cursor: pointer; display: flex; align-items: center; gap: 5px; font-weight: 500;">
+              📥 Export (.csv)
+            </button>
+          </form>
+          <a href="../index.html" class="btn btn-outline btn-sm" target="_blank">🏠 View Menu</a>
+          <a href="orders.html" class="btn btn-primary btn-sm">📋 View Orders</a>
+          <div class="topbar-avatar">S</div>
+        </div>
+      </div>
+      <div class="page-content">
+        <div class="breadcrumb"><span>Staff</span><span class="sep">›</span><span>Dashboard</span></div>
+
+        <div class="section-title mb-3">
+          <h2>Good morning, Barista! 👋</h2>
+          <p>Here's your shift overview for today.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card" style="border-left-color:var(--warning)">
+            <div class="stat-icon gold">⏳</div>
+            <div class="stat-info">
+              <div class="value" id="statPending">—</div>
+              <div class="label">Pending Orders</div>
+            </div>
+          </div>
+          <div class="stat-card" style="border-left-color:var(--info)">
+            <div class="stat-icon blue">👨‍🍳</div>
+            <div class="stat-info">
+              <div class="value" id="statPreparing">—</div>
+              <div class="label">Preparing</div>
+            </div>
+          </div>
+          <div class="stat-card" style="border-left-color:var(--success)">
+            <div class="stat-icon green">✅</div>
+            <div class="stat-info">
+              <div class="value" id="statReady">—</div>
+              <div class="label">Ready for Pickup</div>
+            </div>
+          </div>
+          <div class="stat-card" style="border-left-color:#9C27B0">
+            <div class="stat-icon" style="background:#F3E5F5;color:#9C27B0">🏁</div>
+            <div class="stat-info">
+              <div class="value" id="statCompleted">—</div>
+              <div class="label">Completed Today</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick nav to orders -->
+        <div class="card">
+          <div class="card-body" style="text-align:center;padding:32px">
+            <div style="font-size:3rem;margin-bottom:16px">☕</div>
+            <h3 style="color:var(--primary);margin-bottom:8px">Manage Orders</h3>
+            <p style="margin-bottom:20px">View, update, and track all incoming orders in real time.</p>
+            <a href="orders.html" class="btn btn-primary btn-lg">📋 Open Order Board</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="toast-container"></div>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

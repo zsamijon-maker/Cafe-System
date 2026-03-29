@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Dashboard — Admin | BrewHaven</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body data-page="admin-dashboard">
+  <div class="layout-admin">
+    <div id="sidebar-placeholder"></div>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <div class="main-content">
+      <!-- Topbar -->
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+          <span class="topbar-title">📊 Dashboard</span>
+        </div>
+        <div class="topbar-right">
+          <span style="font-size:.82rem;color:var(--text-muted)">Friday, Mar 27 2026</span>
+          <div class="topbar-avatar" title="Admin">A</div>
+        </div>
+      </div>
+
+      <div class="page-content">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+          <span>Admin</span><span class="sep">›</span><span>Dashboard</span>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon brown">☕</div>
+            <div class="stat-info">
+              <div class="value" id="statProducts">—</div>
+              <div class="label">Active Products</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon gold">📋</div>
+            <div class="stat-info">
+              <div class="value" id="statOrders">—</div>
+              <div class="label">Total Orders</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon blue">👥</div>
+            <div class="stat-info">
+              <div class="value" id="statStaff">—</div>
+              <div class="label">Active Staff</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">💰</div>
+            <div class="stat-info">
+              <div class="value" id="statRevenue">—</div>
+              <div class="label">Total Revenue</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card mb-3">
+          <div class="card-header"><h3>⚡ Quick Actions</h3></div>
+          <div class="card-body">
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #eee;">
+              <a href="add-product.html" class="btn btn-primary">+ Add Product</a>
+              <a href="staff.html" class="btn btn-secondary">👥 Manage Staff</a>
+              <a href="products.html" class="btn btn-outline">☕ All Products</a>
+              <a href="../index.html" class="btn btn-outline" target="_blank">🏠 View Store</a>
+            </div>
+
+            <!-- NEW: Multi-Report Export Tool -->
+            <div class="export-tool" style="background: #f9f9f9; padding: 20px; border-radius: 8px; border: 1px solid #e0e0e0;">
+              <h4 style="margin-bottom: 15px; color: var(--primary);">📊 Generate Reports</h4>
+              <form action="../api/export_reports.php" method="GET" style="display: flex; gap: 15px; align-items: flex-end; flex-wrap: wrap;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label" style="font-size: 0.8rem;">Select Report Type</label>
+                  <select name="report_type" class="form-control" style="width: 200px; height: 38px; font-size: 0.8rem;">
+                    <option value="inventory">📦 Product Inventory</option>
+                    <option value="sales">💰 Sales Report (Completed)</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-success" style="background-color: #217346; border-color: #1e683f; color: white; height: 38px; padding: 0 20px;">
+                  📥 Export to Excel (.csv)
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="card">
+          <div class="card-header">
+            <h3>📋 Recent Orders</h3>
+            <span class="badge badge-info">Today</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order ID</th><th>Customer</th><th>Total</th><th>Status</th><th>Time</th>
+                </tr>
+              </thead>
+              <tbody id="recentOrdersBody">
+                <tr><td colspan="5" class="text-center text-muted" style="padding:24px">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container"></div>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    fetch('../../components/sidebar.html').then(r=>r.text()).then(html=>{
+      document.getElementById('sidebar-placeholder').innerHTML = html;
+      document.querySelector('.sidebar-link[href="dashboard.html"]')?.classList.add('active');
+    }).catch(()=>{});
+  </script>

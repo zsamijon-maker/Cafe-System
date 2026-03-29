@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Menu — BrewHaven Café</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="menu">
+
+  <!-- Navbar loaded dynamically -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-tag">☕ Fresh & Handcrafted Daily</span>
+        <h1>Welcome to<br><span>BrewHaven</span> Café</h1>
+        <p>Discover our curated menu of premium coffees, teas, and freshly baked goods crafted with love every morning.</p>
+        <div class="hero-actions">
+          <button class="btn btn-secondary btn-lg" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+            🍽️ Explore Menu
+          </button>
+          <a href="cart.html" class="btn btn-outline-accent btn-lg">🛒 View Cart</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU SECTION -->
+  <section id="menu" style="padding-bottom:60px">
+    <div class="container">
+      <!-- Section Title -->
+      <div class="section-title">
+        <h2>Our Menu</h2>
+        <p>Browse our full selection of drinks and bites</p>
+        <div class="divider"></div>
+      </div>
+
+      <!-- Toolbar: Search + Filter -->
+      <div class="flex-between mb-3" style="flex-wrap:wrap;gap:16px">
+        <div id="categoryFilter" class="category-filter"></div>
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Search menu...">
+          <button>🔍</button>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div id="productsGrid" class="products-grid">
+        <!-- Skeleton loaders -->
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer loaded dynamically -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Toast container -->
+  <div class="toast-container"></div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

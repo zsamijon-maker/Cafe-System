@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Admin Login — Admin | BrewHaven</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-left">
+      <div class="big-icon">☕</div>
+      <h2>BrewHaven Admin</h2>
+      <p>Manage your café — products, orders, and staff all in one place.</p>
+    </div>
+    <div class="login-right">
+      <div class="login-box">
+        <div class="logo-row">
+          <div class="logo-icon">☕</div>
+          <div class="logo-text">
+            <h3>BrewHaven Café</h3>
+            <p>Administration Panel</p>
+          </div>
+        </div>
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Sign in to your admin account</p>
+
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input type="text" id="loginUsername" class="form-control" placeholder="admin" value="admin">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" value="admin123">
+          <div class="form-hint">Demo credentials: admin / admin123</div>
+        </div>
+        <div class="remember-row">
+          <label><input type="checkbox" checked> Remember me</label>
+          <a href="#">Forgot password?</a>
+        </div>
+        <button id="loginBtn" class="btn btn-primary btn-block btn-lg" onclick="handleLogin('admin')">
+          🔐 Login
+        </button>
+        <p style="text-align:center;margin-top:20px;font-size:.82rem">
+          Staff portal? <a href="../staff/login.html" style="color:var(--accent);font-weight:600">Login here →</a>
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="toast-container"></div>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    // Allow Enter key to login
+    document.addEventListener('keydown', e => { if(e.key==='Enter') handleLogin('admin'); });
+  </script>
+</body>
+</html>

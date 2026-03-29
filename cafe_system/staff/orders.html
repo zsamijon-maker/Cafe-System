@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Order Management — Staff | BrewHaven</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body data-page="staff-orders">
+  <div class="layout-admin">
+    
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo">☕</div>
+      <div>
+        <div class="sidebar-name">BrewHaven</div>
+        <div class="sidebar-role">Staff Panel</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">Navigation</div>
+      <a href="dashboard.html" class="sidebar-link ">
+        <span class="icon">📊</span> Dashboard
+      </a>
+      <a href="orders.html" class="sidebar-link active">
+        <span class="icon">📋</span> Orders
+      </a>
+      <div class="sidebar-section">Account</div>
+      <a href="../index.html" class="sidebar-link">
+        <span class="icon">🏠</span> View Menu
+      </a>
+      <a href="login.html" class="sidebar-link" onclick="logout()">
+        <span class="icon">🚪</span> Logout
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar">S</div>
+        <div class="sidebar-user-info">
+          <div class="name">Staff User</div>
+          <div class="email">barista@brewhaven.com</div>
+        </div>
+        <button class="sidebar-logout" onclick="logout()">🚪</button>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <div class="main-content">
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+          <span class="topbar-title">📋 Order Management</span>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-success btn-sm" onclick="refreshOrders()">🔄 Refresh</button>
+          <div class="topbar-avatar">S</div>
+        </div>
+      </div>
+      <div class="page-content">
+        <div class="breadcrumb">
+          <a href="dashboard.html">Dashboard</a><span class="sep">›</span><span>Orders</span>
+        </div>
+        <div class="page-header">
+          <div class="page-header-left">
+            <h2>📋 Live Orders</h2>
+            <p>Manage all incoming café orders</p>
+          </div>
+        </div>
+
+        <!-- Status Tabs -->
+        <div class="tabs">
+          <button class="tab-btn active" onclick="filterOrders('all', this)">All</button>
+          <button class="tab-btn" onclick="filterOrders('pending', this)">⏳ Pending</button>
+          <button class="tab-btn" onclick="filterOrders('preparing', this)">👨‍🍳 Preparing</button>
+          <button class="tab-btn" onclick="filterOrders('ready', this)">✅ Ready</button>
+          <button class="tab-btn" onclick="filterOrders('completed', this)">🏁 Completed</button>
+        </div>
+
+        <!-- Orders Grid -->
+        <div id="ordersGrid" class="orders-grid">
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="toast-container"></div>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    function filterOrders(status, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      renderStaffOrders(window._orders || [], status);
+    }
+    function refreshOrders() {
+      API.getOrders().then(orders => {
+        window._orders = orders;
+        const activeTab = document.querySelector('.tab-btn.active');
+        const status = activeTab?.textContent?.toLowerCase().trim();
+        const map = {'all':'all','⏳ pending':'pending','👨‍🍳 preparing':'preparing','✅ ready':'ready','🏁 completed':'completed'};
+        renderStaffOrders(orders, map[status] || 'all');
+        showToast('Orders refreshed!', 'success');
+      });
+    }
+  </script>
+</body>
+</html>

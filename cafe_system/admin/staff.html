@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Staff — Admin | BrewHaven</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head><body data-page="admin-staff">
+  <div class="layout-admin">
+    <div id="sidebar-placeholder"></div>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <div class="main-content">
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+          <span class="topbar-title">👥 Staff</span>
+        </div>
+        <div class="topbar-right"><div class="topbar-avatar">A</div></div>
+      </div>
+      <div class="page-content">
+
+        <div class="breadcrumb">
+          <a href="dashboard.html">Dashboard</a><span class="sep">›</span><span>Staff</span>
+        </div>
+        <div class="page-header">
+          <div class="page-header-left">
+            <h2>👥 Staff Management</h2>
+            <p>Manage your café team</p>
+          </div>
+          <button class="btn btn-primary" onclick="openAddStaffModal()">+ Add Staff</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Username</th><th>Role</th><th>Email</th><th>Status</th><th>Joined</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="staffTableBody">
+              <tr><td colspan="6" class="text-center text-muted" style="padding:24px">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="toast-container"></div>
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>⚠️ Confirm Delete</h3>
+        <button class="modal-close" onclick="document.getElementById('deleteModal').classList.remove('open')">✕</button>
+      </div>
+      <p id="deleteModalMsg" style="margin-bottom:24px">Are you sure?</p>
+      <div style="display:flex;gap:12px;justify-content:flex-end">
+        <button id="cancelDeleteBtn" class="btn btn-outline">Cancel</button>
+        <button id="confirmDeleteBtn" class="btn btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    fetch('../../components/sidebar.html').then(r=>r.text()).then(html=>{
+      document.getElementById('sidebar-placeholder').innerHTML = html;
+    }).catch(()=>{});
+  </script>
+</body>
+</html>
+  <!-- Add Staff Modal -->
+  <div class="modal-overlay" id="addStaffModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>➕ Add Staff Member</h3>
+        <button class="modal-close" onclick="closeAddStaffModal()">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Username *</label>
+        <input type="text" id="newUsername" class="form-control" placeholder="e.g. barista_mary">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Role</label>
+        <select id="newRole" class="form-control">
+          <option value="staff">Staff</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email *</label>
+        <input type="email" id="newEmail" class="form-control" placeholder="staff@brewhaven.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" id="newPassword" class="form-control" placeholder="Enter password">
+        <div class="form-hint" style="font-size: 0.75rem; color: #666; margin-top: 4px;">Leave blank when editing to keep current password</div>
+      </div>
+      <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:8px">
+        <button class="btn btn-outline" onclick="closeAddStaffModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="handleAddStaff()">Add Staff</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    API.getStaff().then(renderStaffTable);
+  </script>

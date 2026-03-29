@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Staff Login — Staff | BrewHaven</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-left">
+      <div class="big-icon">👨‍🍳</div>
+      <h2>Staff Portal</h2>
+      <p>Monitor and manage orders in real time. Keep the café running smoothly.</p>
+    </div>
+    <div class="login-right">
+      <div class="login-box">
+        <div class="logo-row">
+          <div class="logo-icon">☕</div>
+          <div class="logo-text">
+            <h3>BrewHaven Café</h3>
+            <p>Staff Portal</p>
+          </div>
+        </div>
+        <h2>Staff Login</h2>
+        <p class="subtitle">Sign in to your staff account</p>
+
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input type="text" id="loginUsername" class="form-control" placeholder="barista_joe" value="staff">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" value="staff123">
+          <div class="form-hint">Demo: staff / staff123</div>
+        </div>
+        <button id="loginBtn" class="btn btn-primary btn-block btn-lg" onclick="handleLogin('staff')">
+          🔐 Login
+        </button>
+        <p style="text-align:center;margin-top:20px;font-size:.82rem">
+          Admin? <a href="../admin/login.html" style="color:var(--accent);font-weight:600">Admin Panel →</a>
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="toast-container"></div>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    document.addEventListener('keydown', e => { if(e.key==='Enter') handleLogin('staff'); });
+  </script>
+</body>
+</html>

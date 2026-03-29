@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Checkout — BrewHaven Café</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="checkout">
+  <div id="navbar-placeholder"></div>
+
+  <div class="container" style="padding-top:40px;padding-bottom:60px">
+    <div class="breadcrumb">
+      <a href="index.html">Menu</a>
+      <span class="sep">›</span>
+      <a href="cart.html">Cart</a>
+      <span class="sep">›</span>
+      <span>Checkout</span>
+    </div>
+
+    <div class="section-title mb-3">
+      <h2>🧾 Checkout</h2>
+      <p>Almost there! Fill in your details to place your order.</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="checkout-layout">
+      <!-- Form -->
+      <div class="card">
+        <div class="card-header"><h3>Customer Details</h3></div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="customerName">Your Name</label>
+              <input type="text" id="customerName" class="form-control" placeholder="e.g. Alice Johnson">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="customerPhone">Phone (optional)</label>
+              <input type="tel" id="customerPhone" class="form-control" placeholder="+1 (555) 000-0000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="orderType">Order Type</label>
+            <select id="orderType" class="form-control">
+              <option value="dine-in">🪑 Dine In</option>
+              <option value="takeaway">🥡 Takeaway</option>
+              <option value="delivery">🚚 Delivery</option>
+            </select>
+          </div>
+          <div class="form-group" id="tableRow">
+            <label class="form-label" for="tableNumber">Table Number</label>
+            <input type="text" id="tableNumber" class="form-control" placeholder="e.g. Table 5">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="orderNotes">Special Instructions</label>
+            <textarea id="orderNotes" class="form-control" placeholder="Allergies, preferences, extra notes..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="order-summary">
+        <div class="card">
+          <div class="card-header"><h3>Order Summary</h3></div>
+          <div class="card-body">
+            <div id="checkoutItems" style="margin-bottom:14px"></div>
+            <hr class="divider-hr">
+            <div class="summary-row">
+              <span class="label">Subtotal</span>
+              <span class="value" id="checkoutSubtotal">$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">Tax (8%)</span>
+              <span class="value" id="checkoutTax">$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">Delivery Fee</span>
+              <span class="value" id="checkoutDelivery">$2.50</span>
+            </div>
+            <div class="summary-row total">
+              <span class="label">Total</span>
+              <span class="value" id="checkoutTotal">$0.00</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button class="btn btn-primary btn-block btn-lg" onclick="placeOrder()">
+              ☕ Place Order
+            </button>
+            <a href="cart.html" class="btn btn-outline btn-block mt-2">← Back to Cart</a>
+          </div>
+        </div>
+        <!-- Payment note -->
+        <div class="card mt-2">
+          <div class="card-body text-center">
+            <p style="font-size:.82rem">🔒 Secure checkout — payment at counter or on delivery</p>
+            <div style="display:flex;justify-content:center;gap:10px;margin-top:10px;font-size:1.5rem">
+              💳 💵 📱
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container"></div>
+  <script src="assets/js/app.js"></script>
+  <script>
+    // Show/hide table field based on order type
+    document.getElementById('orderType').addEventListener('change', function() {
+      document.getElementById('tableRow').style.display = this.value === 'dine-in' ? 'block' : 'none';
+    });
+  </script>
+</body>
+</html>

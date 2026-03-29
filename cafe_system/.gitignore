@@ -1,0 +1,43 @@
+# Git Ignore for Cafe Ordering System
+
+# PHP specific ignores
+/vendor/
+/composer.lock
+
+# Configuration files that might contain sensitive data
+# It's recommended to use environment variables or a separate .env file for production credentials
+# and keep a template (e.g., database.php.example) in version control.
+/api/config/database.php
+/api/config/keys.php
+
+# Common environment files
+*.env
+
+# Log files
+/api/logs/*.log
+
+# Uploaded files (user-generated content)
+/uploads/
+
+# Temporary files and build artifacts
+*.tmp
+*.log
+*.bak
+*.swp
+
+# IDE and OS specific files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Specific temporary test files
+/api/routes/test_hash.php
+/api/seed_data.php
+/api/test_connection.php
+/api/test_auth.php
+/api/check_users.php
+
+# Testing HTML UI files
+/api_test.html
+/test_api.html

@@ -1,0 +1,23 @@
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="navbar-logo">☕</div>
+      <span class="navbar-title">Brew<span>Haven</span></span>
+    </a>
+    <nav class="navbar-nav">
+      <a href="index.html" class="nav-link">☕ Menu</a>
+      <a href="cart.html" class="nav-link">🛒 Cart</a>
+    </nav>
+    <button class="cart-btn" onclick="window.location.href='cart.html'">
+      🛒 Cart
+      <span class="cart-count">0</span>
+    </button>
+    <button class="navbar-hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" class="nav-link">☕ Menu</a>
+    <a href="cart.html" class="nav-link">🛒 Cart</a>
+  </div>
+</nav>

@@ -1,0 +1,39 @@
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="sidebar-logo">☕</div>
+    <div>
+      <div class="sidebar-name">BrewHaven</div>
+      <div class="sidebar-role">Admin Panel</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-section">Main</div>
+    <a href="dashboard.html" class="sidebar-link">
+      <span class="icon">📊</span> Dashboard
+    </a>
+    <a href="products.html" class="sidebar-link">
+      <span class="icon">☕</span> Products
+    </a>
+    <a href="staff.html" class="sidebar-link">
+      <span class="icon">👥</span> Staff
+    </a>
+    <div class="sidebar-section">System</div>
+    <a href="../index.html" class="sidebar-link">
+      <span class="icon">🏠</span> View Store
+    </a>
+    <a href="login.html" class="sidebar-link" onclick="logout()">
+      <span class="icon">🚪</span> Logout
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="sidebar-avatar">A</div>
+      <div class="sidebar-user-info">
+        <div class="name">Admin User</div>
+        <div class="email">admin@brewhaven.com</div>
+      </div>
+      <button class="sidebar-logout" onclick="logout()" title="Logout">🚪</button>
+    </div>
+  </div>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>

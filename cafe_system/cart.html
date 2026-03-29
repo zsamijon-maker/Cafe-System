@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Cart — BrewHaven Café</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="cart">
+  <div id="navbar-placeholder"></div>
+
+  <div class="container" style="padding-top:40px;padding-bottom:60px">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="index.html">Menu</a>
+      <span class="sep">›</span>
+      <span>Shopping Cart</span>
+    </div>
+
+    <div class="section-title mb-3">
+      <h2>🛒 Your Cart</h2>
+      <p>Review your items before checkout</p>
+      <div class="divider"></div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="cartEmpty" class="empty-state">
+      <span class="empty-icon">🛒</span>
+      <h3>Your cart is empty</h3>
+      <p>Looks like you haven't added anything yet!</p>
+      <a href="index.html" class="btn btn-primary mt-3" style="display:inline-flex">Browse Menu</a>
+    </div>
+
+    <!-- Cart Content -->
+    <div id="cartContent" class="cart-layout hidden">
+      <!-- Items -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Order Items</h3>
+          <button class="btn btn-sm btn-outline" onclick="clearCart()">Clear All</button>
+        </div>
+        <div class="card-body">
+          <div id="cartItemsContainer"></div>
+        </div>
+        <div class="card-footer">
+          <a href="index.html" class="btn btn-outline">← Continue Shopping</a>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div class="order-summary">
+        <div class="card">
+          <div class="card-header"><h3>Order Summary</h3></div>
+          <div class="card-body">
+            <div class="summary-row">
+              <span class="label">Subtotal</span>
+              <span class="value" id="summarySubtotal">$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">Tax (8%)</span>
+              <span class="value" id="summaryTax">$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">Delivery Fee</span>
+              <span class="value" id="summaryDelivery">$2.50</span>
+            </div>
+            <div class="summary-row total">
+              <span class="label">Total</span>
+              <span class="value" id="summaryTotal">$0.00</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="checkout.html" class="btn btn-primary btn-block btn-lg">
+              Proceed to Checkout →
+            </a>
+            <p class="note" style="margin-top:10px;color:#888;font-size:.95em">Note: Taxes and delivery fees will be calculated during checkout.</p>
+          </div>
+        </div>
+
+        <!-- Promo code UI -->
+        <div class="card mt-2">
+          <div class="card-body">
+            <div class="form-group mb-1">
+              <label class="form-label">Promo Code</label>
+              <div style="display:flex;gap:8px">
+                <input type="text" class="form-control" placeholder="Enter code" id="promoInput">
+                <button class="btn btn-outline" onclick="applyPromo()">Apply</button>
+              </div>
+              <div class="form-hint">Try: BREW10 for 10% off</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+  <div class="toast-container"></div>
+  <script src="assets/js/app.js"></script>
+  <script>
+    function clearCart() {
+      if(confirm('Clear all items from cart?')) {
+        Cart.clear();
+        renderCartPage();
+        showToast('Cart cleared', 'warning');
+      }
+    }
+    function applyPromo() {
+      const code = document.getElementById('promoInput').value.trim().toUpperCase();
+      if(code === 'BREW10') showToast('Promo code applied! 10% discount', 'success');
+      else showToast('Invalid promo code', 'error');
+    }
+  </script>
+</body>
+</html>
